@@ -9,10 +9,14 @@ import org.springframework.stereotype.Controller;
 
 @Controller
 public class MessageController {
+    private final ChatUserRegistry userRegistry;
+    private final SimpMessagingTemplate messagingTemplate;
+
     @Autowired
-    private UserRegistry userRegistry;
-    @Autowired
-    private SimpMessagingTemplate messagingTemplate;
+    public MessageController(ChatUserRegistry userRegistry, SimpMessagingTemplate messagingTemplate) {
+        this.userRegistry = userRegistry;
+        this.messagingTemplate = messagingTemplate;
+    }
 
     @MessageMapping("/registerKey")
     public void registerKey(@Header("simpSessionId") String sessionId,

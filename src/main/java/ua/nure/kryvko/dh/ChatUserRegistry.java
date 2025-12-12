@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
-public class UserRegistry {
+public class ChatUserRegistry {
 
     private final Map<String, String> publicKeys = new ConcurrentHashMap<>();
 
