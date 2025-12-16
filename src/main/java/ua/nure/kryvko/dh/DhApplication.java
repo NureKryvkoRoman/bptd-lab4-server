@@ -18,7 +18,7 @@ public class DhApplication {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/params").allowedOrigins("http://localhost:5173");
+                registry.addMapping("/params").allowedOrigins("*");
             }
         };
     }

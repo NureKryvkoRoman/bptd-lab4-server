@@ -5,6 +5,7 @@ import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.messaging.simp.annotation.SendToUser;
 import org.springframework.stereotype.Controller;
 
 @Controller
@@ -19,11 +20,15 @@ public class MessageController {
     }
 
     @MessageMapping("/registerKey")
-    public void registerKey(@Header("simpSessionId") String sessionId,
-                            @Payload String publicKey) {
+    @SendToUser("/queue/session")
+    public String registerKey(@Header("simpSessionId") String sessionId,
+                              @Payload String publicKey) {
+
         userRegistry.addUser(sessionId, publicKey);
         messagingTemplate.convertAndSend("/topic/publicKeys",
                 userRegistry.getAllPublicKeys());
+
+        return sessionId;
     }
 
     @MessageMapping("/sendMessage")
